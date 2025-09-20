@@ -17,6 +17,7 @@ import { Loader2, Zap, CheckCircle, XCircle, ShieldAlert } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import type { Product } from '@/lib/data';
 import type { Treatment } from '@/lib/disease-data';
+import { useClient } from '@/hooks/use-client';
 
 type ProductDetailsProps = {
   product?: Product;
@@ -28,6 +29,8 @@ export function ProductDetails({ product, treatment }: ProductDetailsProps) {
   const [aiResult, setAiResult] = useState<GetSideEffectInformationOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [userChars, setUserChars] = useState('Healthy 30-year-old');
+  const isClient = useClient();
+
 
   const onIdentifySideEffects = () => {
     if (!product) return;
@@ -50,12 +53,25 @@ export function ProductDetails({ product, treatment }: ProductDetailsProps) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Product Details</CardTitle>
+          <CardTitle>Product & Side Effect Details</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground">Please select a product to see details.</p>
         </CardContent>
       </Card>
+    );
+  }
+
+  if (!isClient) {
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>Product & Side Effect Details</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <p className="text-muted-foreground">Loading...</p>
+            </CardContent>
+        </Card>
     );
   }
 

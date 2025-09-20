@@ -12,7 +12,8 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { handleGetSideEffectInformation } from '@/app/actions';
-import { Loader2, Zap } from 'lucide-react';
+import type { GetSideEffectInformationOutput } from '@/ai/flows/get-side-effect-information';
+import { Loader2, Zap, CheckCircle, XCircle, ShieldAlert } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import type { Product } from '@/lib/data';
 import type { Treatment } from '@/lib/disease-data';
@@ -24,7 +25,7 @@ type ProductDetailsProps = {
 
 export function ProductDetails({ product, treatment }: ProductDetailsProps) {
   const [isPending, startTransition] = useTransition();
-  const [aiResult, setAiResult] = useState<string | null>(null);
+  const [aiResult, setAiResult] = useState<GetSideEffectInformationOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [userChars, setUserChars] = useState('Healthy 30-year-old');
 
@@ -40,7 +41,7 @@ export function ProductDetails({ product, treatment }: ProductDetailsProps) {
       if (result.error) {
         setError(result.error);
       } else if (result.data) {
-        setAiResult(result.data.sideEffects);
+        setAiResult(result.data);
       }
     });
   };
@@ -96,10 +97,37 @@ export function ProductDetails({ product, treatment }: ProductDetailsProps) {
 
           {aiResult && !isPending && (
             <Alert>
-              <Zap className="h-4 w-4" />
+               <Zap className="h-4 w-4" />
               <AlertTitle>AI-Powered Analysis</AlertTitle>
-              <AlertDescription>
-                {aiResult}
+              <AlertDescription className="space-y-4">
+                <div>
+                   <h4 className="font-semibold flex items-center gap-2">
+                    {aiResult.isSafeToTake ? (
+                      <CheckCircle className="h-5 w-5 text-green-600" />
+                    ) : (
+                      <XCircle className="h-5 w-5 text-red-600" />
+                    )}
+                    Recommendation
+                  </h4>
+                  <p>{aiResult.recommendation}</p>
+                </div>
+
+                {aiResult.sideEffects.length > 0 && (
+                  <div>
+                    <h4 className="font-semibold flex items-center gap-2">
+                        <ShieldAlert className="h-5 w-5 text-yellow-600" />
+                        Potential Side Effects
+                    </h4>
+                    <ul className="list-disc list-inside mt-1 space-y-1">
+                      {aiResult.sideEffects.map((effect, index) => (
+                        <li key={index}>{effect}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                 <p className="text-xs text-muted-foreground pt-2">
+                  Disclaimer: This is not medical advice. Consult a healthcare professional for any health concerns.
+                </p>
               </AlertDescription>
             </Alert>
           )}

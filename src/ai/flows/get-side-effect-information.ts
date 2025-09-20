@@ -24,10 +24,14 @@ export type GetSideEffectInformationInput = z.infer<
 >;
 
 const GetSideEffectInformationOutputSchema = z.object({
-  sideEffects: z
+  sideEffects: z.array(z.string()).describe('A list of potential side effects.'),
+  isSafeToTake: z
+    .boolean()
+    .describe('A boolean indicating if the product is generally considered safe for the user.'),
+  recommendation: z
     .string()
     .describe(
-      'A summary of potential side effects for the given product and user characteristics.'
+      'A detailed recommendation, including whether the product is safe to take and what precautions should be taken. This is not medical advice.'
     ),
 });
 export type GetSideEffectInformationOutput = z.infer<
@@ -44,12 +48,12 @@ const getSideEffectInformationPrompt = ai.definePrompt({
   name: 'getSideEffectInformationPrompt',
   input: {schema: GetSideEffectInformationInputSchema},
   output: {schema: GetSideEffectInformationOutputSchema},
-  prompt: `You are a medical expert. Based on the following product and user characteristics, provide a summary of potential side effects.
+  prompt: `You are a medical expert providing information about drug side effects. This is not medical advice. Based on the following product and user characteristics, provide a list of potential side effects, a determination of whether the product is generally safe to take for the user, and a detailed recommendation.
 
-  Product: {{productName}}
-  User Characteristics: {{{userCharacteristics}}}
+Product: {{productName}}
+User Characteristics: {{{userCharacteristics}}}
 
-  Potential Side Effects:`,
+Provide your analysis in the structured output format.`,
 });
 
 const getSideEffectInformationFlow = ai.defineFlow(

@@ -36,6 +36,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const navItems = [
   {
@@ -63,6 +64,19 @@ const navItems = [
 export function SidebarNav() {
   const pathname = usePathname();
   const userProfileImage = PlaceHolderImages.find(p => p.id === 'user-profile');
+  const isMobile = useIsMobile();
+  const [isClient, setIsClient] = React.useState(false);
+
+  React.useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  const getIsActive = (href: string) => {
+    if (!isClient) return false;
+    if (isMobile && !pathname) return false;
+    return pathname.startsWith(href);
+  };
+
 
   return (
     <Sidebar>
@@ -81,7 +95,7 @@ export function SidebarNav() {
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
                 asChild
-                isActive={pathname.startsWith(item.href)}
+                isActive={getIsActive(item.href)}
                 tooltip={item.label}
               >
                 <Link href={item.href}>

@@ -12,6 +12,7 @@ import { diseaseData, Disease } from '@/lib/disease-data';
 import { Filters } from '@/components/dashboard/filters';
 import { DemandForecastChart } from '@/components/dashboard/demand-forecast-chart';
 import { ProductDetails } from '@/components/dashboard/product-details';
+import { ProductAvailability } from '@/components/dashboard/product-availability';
 
 export default function DashboardPage() {
   const [selectedDiseaseId, setSelectedDiseaseId] = useState(diseaseData[0].id);
@@ -87,6 +88,7 @@ export default function DashboardPage() {
           </div>
           <div className="space-y-6">
             <ProductDetails product={selectedProduct} treatment={selectedTreatment} />
+            <ProductAvailability product={selectedProduct} />
           </div>
         </div>
       </main>

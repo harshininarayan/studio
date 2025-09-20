@@ -24,7 +24,7 @@ type FiltersProps = {
   selectedLocation: string;
   setSelectedLocation: (value: string) => void;
   selectedTimeframe: string;
-  setSelectedTimeframe: (value string) => void;
+  setSelectedTimeframe: (value: string) => void;
 };
 
 export function Filters({

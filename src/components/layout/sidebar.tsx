@@ -11,6 +11,7 @@ import {
   User,
   Settings,
   LogOut,
+  Stethoscope,
 } from "lucide-react";
 
 import {
@@ -41,6 +42,11 @@ const navItems = [
     href: "/dashboard",
     icon: BarChart3,
     label: "Dashboard",
+  },
+  {
+    href: "/disease-info",
+    icon: Stethoscope,
+    label: "Disease Info",
   },
   {
     href: "/trends",
@@ -78,7 +84,7 @@ export function SidebarNav() {
                 isActive={pathname.startsWith(item.href)}
                 tooltip={item.label}
               >
-                <Link href="#">
+                <Link href={item.href}>
                   <item.icon />
                   <span>{item.label}</span>
                 </Link>

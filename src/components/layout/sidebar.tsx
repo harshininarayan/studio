@@ -39,14 +39,14 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const navItems = [
   {
-    href: "/dashboard",
-    icon: BarChart3,
-    label: "Dashboard",
-  },
-  {
     href: "/disease-info",
     icon: Stethoscope,
     label: "Disease Info",
+  },
+  {
+    href: "/dashboard",
+    icon: BarChart3,
+    label: "Dashboard",
   },
   {
     href: "/trends",

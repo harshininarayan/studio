@@ -8,21 +8,33 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Card, CardContent } from '@/components/ui/card';
-import { products, locations, timeframes } from '@/lib/data';
-import { Pill, MapPin, CalendarDays } from 'lucide-react';
+import { products as allProducts, locations, timeframes } from '@/lib/data';
+import { diseaseData, Disease } from '@/lib/disease-data';
+import { Pill, MapPin, CalendarDays, Leaf, Stethoscope, BriefcaseMedical } from 'lucide-react';
+import type { Product } from '@/lib/data';
 
 type FiltersProps = {
-  selectedProduct: string;
-  setSelectedProduct: (value: string) => void;
+  selectedDiseaseId: string;
+  setSelectedDiseaseId: (value: string) => void;
+  selectedProductType: 'Pharma' | 'AYUSH';
+  setSelectedProductType: (value: 'Pharma' | 'AYUSH') => void;
+  availableProducts: Product[];
+  selectedProductId: string;
+  setSelectedProductId: (value: string) => void;
   selectedLocation: string;
   setSelectedLocation: (value: string) => void;
   selectedTimeframe: string;
-  setSelectedTimeframe: (value: string) => void;
+  setSelectedTimeframe: (value string) => void;
 };
 
 export function Filters({
-  selectedProduct,
-  setSelectedProduct,
+  selectedDiseaseId,
+  setSelectedDiseaseId,
+  selectedProductType,
+  setSelectedProductType,
+  availableProducts,
+  selectedProductId,
+  setSelectedProductId,
   selectedLocation,
   setSelectedLocation,
   selectedTimeframe,
@@ -31,15 +43,44 @@ export function Filters({
   return (
     <Card>
       <CardContent className="p-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <div className="flex items-center gap-2">
-            <Pill className="h-5 w-5 text-muted-foreground" />
-            <Select value={selectedProduct} onValueChange={setSelectedProduct}>
+            <Stethoscope className="h-5 w-5 text-muted-foreground" />
+            <Select value={selectedDiseaseId} onValueChange={setSelectedDiseaseId}>
+              <SelectTrigger>
+                <SelectValue placeholder="Select Disease" />
+              </SelectTrigger>
+              <SelectContent>
+                {diseaseData.map((disease) => (
+                  <SelectItem key={disease.id} value={disease.id}>
+                    {disease.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="flex items-center gap-2">
+             <BriefcaseMedical className="h-5 w-5 text-muted-foreground" />
+             <Select value={selectedProductType} onValueChange={(v) => setSelectedProductType(v as 'Pharma' | 'AYUSH')}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select Type" />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="Pharma">Pharma</SelectItem>
+                    <SelectItem value="AYUSH">AYUSH</SelectItem>
+                </SelectContent>
+              </Select>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {selectedProductType === 'Pharma' ? <Pill className="h-5 w-5 text-muted-foreground" /> : <Leaf className="h-5 w-5 text-muted-foreground" /> }
+            <Select value={selectedProductId} onValueChange={setSelectedProductId} disabled={availableProducts.length === 0}>
               <SelectTrigger>
                 <SelectValue placeholder="Select Product" />
               </SelectTrigger>
               <SelectContent>
-                {products.map((product) => (
+                {availableProducts.map((product) => (
                   <SelectItem key={product.id} value={product.id}>
                     {product.name}
                   </SelectItem>

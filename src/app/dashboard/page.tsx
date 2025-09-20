@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   forecastData,
   products,
@@ -8,22 +8,56 @@ import {
   timeframes,
   ForecastDataPoint,
 } from '@/lib/data';
+import { diseaseData, Disease } from '@/lib/disease-data';
 import { Filters } from '@/components/dashboard/filters';
 import { DemandForecastChart } from '@/components/dashboard/demand-forecast-chart';
-import { TrendDrivers } from '@/components/dashboard/trend-drivers';
-import { ReportGeneration } from '@/components/dashboard/report-generation';
+import { ProductDetails } from '@/components/dashboard/product-details';
 
 export default function DashboardPage() {
-  const [selectedProduct, setSelectedProduct] = useState(products[0].id);
+  const [selectedDiseaseId, setSelectedDiseaseId] = useState(diseaseData[0].id);
+  const [selectedProductType, setSelectedProductType] = useState<'Pharma' | 'AYUSH'>('Pharma');
+  const [selectedProductId, setSelectedProductId] = useState<string>('');
   const [selectedLocation, setSelectedLocation] = useState(locations[0].id);
   const [selectedTimeframe, setSelectedTimeframe] = useState(timeframes[0].id);
 
+  const selectedDisease = useMemo(() => {
+    return diseaseData.find((d) => d.id === selectedDiseaseId);
+  }, [selectedDiseaseId]);
+
+  const availableProducts = useMemo(() => {
+    if (!selectedDisease) return [];
+    const treatmentProducts = selectedDisease.treatments
+      .filter(t => t.type === selectedProductType)
+      .map(t => products.find(p => p.id === t.productId))
+      .filter((p): p is NonNullable<typeof p> => !!p);
+    return treatmentProducts;
+  }, [selectedDisease, selectedProductType]);
+  
+  useEffect(() => {
+    if (availableProducts.length > 0) {
+      setSelectedProductId(availableProducts[0].id);
+    } else {
+      setSelectedProductId('');
+    }
+  }, [availableProducts]);
+
+
   const filteredData = useMemo(() => {
+    if (!selectedProductId) return [];
     return forecastData.filter(
       (d) =>
-        d.product === selectedProduct && d.location === selectedLocation
+        d.product === selectedProductId && d.location === selectedLocation
     );
-  }, [selectedProduct, selectedLocation]);
+  }, [selectedProductId, selectedLocation]);
+
+  const selectedProduct = useMemo(() => {
+    return products.find(p => p.id === selectedProductId);
+  }, [selectedProductId]);
+
+  const selectedTreatment = useMemo(() => {
+    return selectedDisease?.treatments.find(t => t.productId === selectedProductId);
+  }, [selectedDisease, selectedProductId]);
+
 
   return (
     <div className="flex flex-col min-h-full">
@@ -35,8 +69,13 @@ export default function DashboardPage() {
       </header>
       <main className="flex-1 p-4 sm:p-6 space-y-6">
         <Filters
-          selectedProduct={selectedProduct}
-          setSelectedProduct={setSelectedProduct}
+          selectedDiseaseId={selectedDiseaseId}
+          setSelectedDiseaseId={setSelectedDiseaseId}
+          selectedProductType={selectedProductType}
+          setSelectedProductType={setSelectedProductType}
+          availableProducts={availableProducts}
+          selectedProductId={selectedProductId}
+          setSelectedProductId={setSelectedProductId}
           selectedLocation={selectedLocation}
           setSelectedLocation={setSelectedLocation}
           selectedTimeframe={selectedTimeframe}
@@ -47,8 +86,7 @@ export default function DashboardPage() {
             <DemandForecastChart data={filteredData} />
           </div>
           <div className="space-y-6">
-            <TrendDrivers productName={products.find(p => p.id === selectedProduct)?.name || ''} locationName={locations.find(l => l.id === selectedLocation)?.name || ''} timeframe={selectedTimeframe} />
-            <ReportGeneration data={filteredData} />
+            <ProductDetails product={selectedProduct} treatment={selectedTreatment} />
           </div>
         </div>
       </main>

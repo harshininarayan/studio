@@ -1,17 +1,5 @@
-import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
-import { SidebarNav } from "@/components/layout/sidebar";
+import { redirect } from 'next/navigation';
 
-export default function ReportsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <SidebarProvider>
-      <SidebarNav />
-      <SidebarInset>
-          {children}
-      </SidebarInset>
-    </SidebarProvider>
-  );
+export default function Home() {
+  redirect('/dashboard');
 }

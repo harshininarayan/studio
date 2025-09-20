@@ -11,7 +11,6 @@ import {
   User,
   Settings,
   LogOut,
-  Stethoscope,
 } from "lucide-react";
 
 import {
@@ -40,24 +39,9 @@ import { useIsMobile } from "@/hooks/use-mobile";
 
 const navItems = [
   {
-    href: "/disease-info",
-    icon: Stethoscope,
-    label: "Disease Info",
-  },
-  {
     href: "/dashboard",
     icon: BarChart3,
     label: "Dashboard",
-  },
-  {
-    href: "/trends",
-    icon: TrendingUp,
-    label: "Trend Analysis",
-  },
-  {
-    href: "/reports",
-    icon: FileText,
-    label: "Reports",
   },
 ];
 

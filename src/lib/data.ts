@@ -4,6 +4,11 @@ export const products = [
   { id: 'ibuprofen', name: 'Ibuprofen' },
   { id: 'turmeric_capsules', name: 'Turmeric Capsules' },
   { id: 'vitamin_c', name: 'Vitamin C' },
+  { id: 'amlodipine', name: 'Amlodipine' },
+  { id: 'metformin', name: 'Metformin' },
+  { id: 'atorvastatin', name: 'Atorvastatin' },
+  { id: 'liv_52', name: 'Liv-52' },
+  { id: 'chyavanprash', name: 'Chyavanprash' },
 ];
 
 export const locations = [
@@ -11,6 +16,10 @@ export const locations = [
   { id: 'mumbai', name: 'Mumbai' },
   { id: 'london', name: 'London' },
   { id: 'tokyo', name: 'Tokyo' },
+  { id: 'paris', name: 'Paris' },
+  { id: 'sydney', name: 'Sydney' },
+  { id: 'dubai', name: 'Dubai' },
+  { id: 'singapore', name: 'Singapore' },
 ];
 
 export const timeframes = [
